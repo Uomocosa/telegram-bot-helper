@@ -60,7 +60,7 @@ mod tests {
     #[test]
     fn test_usage_differing_pixels_report_changed() {
         let dir = tempfile::tempdir().unwrap();
-        write_delivered(dir.path(), "sync_room_list", "two rooms", 1, 2, 3);
+        let _ = write_delivered(dir.path(), "sync_room_list", "two rooms", 1, 2, 3);
         let third = scene_with("sync_room_list", &["two rooms"], None)
             .build_report(&fast_config(dir.path()))
             .unwrap();
@@ -186,7 +186,7 @@ mod tests {
     #[test]
     fn test_usage_changed_pixels_send_then_replace() {
         let dir = tempfile::tempdir().unwrap();
-        write_delivered(dir.path(), "sync_room_list", "two rooms", 1, 2, 3);
+        let _ = write_delivered(dir.path(), "sync_room_list", "two rooms", 1, 2, 3);
         let staged = staging_capture(
             dir.path(),
             "sync_room_list",
@@ -274,7 +274,7 @@ mod tests {
     #[test]
     fn test_usage_no_credentials_then_next_run_sends() {
         let dir = tempfile::tempdir().unwrap();
-        write_delivered(dir.path(), "ui", "one", 5, 5, 5);
+        let _ = write_delivered(dir.path(), "ui", "one", 5, 5, 5);
         let staged = staging_capture(
             dir.path(),
             "ui",
@@ -786,8 +786,8 @@ mod tests {
     #[test]
     fn test_delivery_log_records_one_decision_per_capture() {
         let dir = tempfile::tempdir().unwrap();
-        write_delivered(dir.path(), "ui", "one", 1, 2, 3);
-        write_delivered(dir.path(), "ui", "two", 4, 5, 6);
+        let _ = write_delivered(dir.path(), "ui", "one", 1, 2, 3);
+        let _ = write_delivered(dir.path(), "ui", "two", 4, 5, 6);
         let staged_one = staging_capture(
             dir.path(),
             "ui",
@@ -833,8 +833,8 @@ mod tests {
     #[test]
     fn test_delivery_log_flags_unchanged_image_sent_in_album() {
         let dir = tempfile::tempdir().unwrap();
-        write_delivered(dir.path(), "ui", "one", 50, 60, 70);
-        write_delivered(dir.path(), "ui", "two", 1, 2, 3);
+        let _ = write_delivered(dir.path(), "ui", "one", 50, 60, 70);
+        let _ = write_delivered(dir.path(), "ui", "two", 1, 2, 3);
         let staged_same =
             staging_capture(dir.path(), "ui", "one", 50, 60, 70, deliver::Status::Same);
         let staged_changed = staging_capture(
@@ -869,7 +869,7 @@ mod tests {
     fn test_delivery_log_write_failure_does_not_fail_delivery() {
         let dir = tempfile::tempdir().unwrap();
         std::fs::write(dir.path().join("_log"), b"not-a-directory").unwrap();
-        write_delivered(dir.path(), "ui", "one", 1, 2, 3);
+        let _ = write_delivered(dir.path(), "ui", "one", 1, 2, 3);
         let staged = staging_capture(
             dir.path(),
             "ui",

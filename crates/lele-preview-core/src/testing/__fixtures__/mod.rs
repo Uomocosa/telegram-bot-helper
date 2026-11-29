@@ -1,12 +1,15 @@
 pub mod artifact;
 pub mod canvas;
 pub mod capture;
+pub mod config_with;
 pub mod dot;
 pub mod reason_for;
 pub mod report;
 pub mod solid_png;
 pub mod staged_artifact;
+pub mod staging_capture;
 pub mod with_bordered_square;
 pub mod with_horizontal_border;
 pub mod with_square;
 pub mod with_vertical_border;
+pub mod write_delivered;

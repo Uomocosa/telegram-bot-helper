@@ -45,20 +45,30 @@ impl DriftTolerance {
         new: &image::RgbaImage,
     ) -> deliver::PixelDiff {
     }
-    pub fn changed_mask(&self, baseline: &image::RgbaImage, new: &image::RgbaImage) -> Vec<bool> {}
-    pub fn changed_clusters(&self, mask: &[bool], width: u32, height: u32) -> Vec<Vec<(u32, u32)>> {
+}
+
+#[atomic_delegates]
+impl DriftTolerance {
+    pub(crate) fn changed_mask(
+        &self,
+        baseline: &image::RgbaImage,
+        new: &image::RgbaImage,
+    ) -> Vec<bool> {
     }
-    pub fn is_cluster_drift(
+    pub(crate) fn changed_clusters(
+        &self,
+        mask: &[bool],
+        width: u32,
+        height: u32,
+    ) -> Vec<Vec<(u32, u32)>> {
+    }
+    pub(crate) fn is_cluster_drift(
         &self,
         cluster: &[(u32, u32)],
         baseline: &image::RgbaImage,
         new: &image::RgbaImage,
     ) -> bool {
     }
-}
-
-#[atomic_delegates]
-impl DriftTolerance {
     pub(crate) fn does_shift_explain_cluster(
         &self,
         cluster: &[(u32, u32)],

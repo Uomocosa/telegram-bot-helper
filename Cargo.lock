@@ -3586,6 +3586,7 @@ dependencies = [
  "telegram-bot-helper",
  "tempfile",
  "thiserror 2.0.21",
+ "tracing",
 ]
 
 [[package]]
