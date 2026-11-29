@@ -3583,6 +3583,7 @@ dependencies = [
  "atomic-delegate-macros",
  "image",
  "telegram-bot-helper",
+ "tempfile",
  "thiserror 2.0.21",
 ]
 

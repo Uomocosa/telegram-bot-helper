@@ -1,6 +1,2 @@
-use std::path::PathBuf;
-
-pub struct RenderedFrame {
-    pub path: PathBuf,
-    pub pixel_hash: String,
-}
+pub use lele_preview_core::timeline::RenderedFrame;
+// no test_usage necessary

@@ -41,7 +41,6 @@ pub fn of_image(path: &Path) -> Result<Option<layout::Bounds>, Error> {
 mod tests {
     use super::of_image;
     use crate::layout;
-    use crate::testing::write_painted_image;
 
     #[test]
     fn test_usage() {
@@ -49,13 +48,13 @@ mod tests {
         let white = image::Rgba([255, 255, 255, 255]);
         let black = image::Rgba([0, 0, 0, 255]);
         let boxed = dir.path().join("boxed.png");
-        write_painted_image(&boxed, |x, y| {
+        let mut boxed_image = image::RgbaImage::from_pixel(10, 10, white);
+        for (x, y, pixel) in boxed_image.enumerate_pixels_mut() {
             if (2..=4).contains(&x) && (3..=6).contains(&y) {
-                black
-            } else {
-                white
+                *pixel = black;
             }
-        });
+        }
+        boxed_image.save(&boxed).unwrap();
         assert_eq!(
             of_image(&boxed).unwrap(),
             Some(layout::Bounds {
@@ -68,7 +67,9 @@ mod tests {
             })
         );
         let plain = dir.path().join("plain.png");
-        write_painted_image(&plain, |_, _| white);
+        image::RgbaImage::from_pixel(10, 10, white)
+            .save(&plain)
+            .unwrap();
         assert_eq!(of_image(&plain).unwrap(), None);
     }
 }

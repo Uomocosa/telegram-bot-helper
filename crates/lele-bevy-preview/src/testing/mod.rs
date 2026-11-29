@@ -32,5 +32,4 @@ pub use fixtures::with_horizontal_border::with_horizontal_border;
 pub use fixtures::with_square::with_square;
 pub use fixtures::with_vertical_border::with_vertical_border;
 pub use fixtures::write_delivered::write_delivered;
-pub use fixtures::write_painted_image::write_painted_image;
 pub use queries::no_staging_left::no_staging_left;

@@ -1,7 +1,2 @@
-use std::path::PathBuf;
-
-pub struct RenderedState {
-    pub path: PathBuf,
-    pub label: String,
-    pub pixel_hash: String,
-}
+pub use lele_preview_core::preview::RenderedState;
+// no test_usage necessary
