@@ -4,6 +4,7 @@ use crate::Report;
 use crate::deliver;
 use crate::testing;
 
+#[must_use]
 pub fn report(path: PathBuf, pixel_hash: &str) -> Report {
     Report {
         captures: vec![deliver::Capture {

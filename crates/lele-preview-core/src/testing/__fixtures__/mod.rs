@@ -3,6 +3,7 @@ pub mod canvas;
 pub mod capture;
 pub mod dot;
 pub mod reason_for;
+pub mod report;
 pub mod solid_png;
 pub mod staged_artifact;
 pub mod with_bordered_square;
