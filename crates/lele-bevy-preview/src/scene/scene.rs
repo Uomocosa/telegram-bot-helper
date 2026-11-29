@@ -55,12 +55,6 @@ impl Scene {
 
 #[atomic_delegates]
 impl Scene {
-    pub(crate) fn caption(
-        kind: scene::Kind,
-        scene_name: &str,
-        items: &[&deliver::Capture],
-    ) -> String {
-    }
     pub(crate) fn send_fresh_delivery_and_record(
         &self,
         fresh: &mut deliver::FreshDelivery,
@@ -90,7 +84,6 @@ impl Scene {
         clip: Option<&deliver::Capture>,
     ) {
     }
-    pub(crate) fn clip_hash(fps: u32, frame_hashes: &[String]) -> String {}
     pub(crate) fn stash_positions_to_unsent(
         &self,
         fresh: &mut deliver::FreshDelivery,
@@ -116,6 +109,11 @@ impl Scene {
         staging_root: &std::path::Path,
     ) {
     }
+}
+
+#[rustfmt::skip]
+impl Scene {
+    pub(crate) fn clip_hash(fps: u32, frame_hashes: &[String]) -> String { deliver::Artifact::clip_hash(fps, frame_hashes) }
 }
 
 #[cfg(test)]

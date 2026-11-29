@@ -3,6 +3,8 @@ pub mod fixtures;
 
 pub use fixtures::artifact::artifact;
 pub use fixtures::canvas::canvas;
+pub use fixtures::capture::capture;
+pub use fixtures::dot::dot;
 pub use fixtures::reason_for::reason_for;
 pub use fixtures::solid_png::solid_png;
 pub use fixtures::staged_artifact::staged_artifact;

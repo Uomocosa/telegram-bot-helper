@@ -1,4 +1,3 @@
-pub mod capture;
 pub mod captured_image;
 pub mod delivery_log;
 pub mod fresh_delivery;

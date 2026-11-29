@@ -1,4 +1,5 @@
 mod assert_centered;
+mod caption;
 mod clear_unsent_entry;
 mod collect;
 mod drop_staged_file;
@@ -11,6 +12,7 @@ mod send_one;
 mod stash_staged_to_unsent;
 mod status_word;
 pub use assert_centered::assert_centered;
+pub use caption::caption;
 pub use clear_unsent_entry::clear_unsent_entry;
 pub use collect::collect;
 pub use drop_staged_file::drop_staged_file;

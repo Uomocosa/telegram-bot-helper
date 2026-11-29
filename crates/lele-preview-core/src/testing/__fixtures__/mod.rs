@@ -1,5 +1,7 @@
 pub mod artifact;
 pub mod canvas;
+pub mod capture;
+pub mod dot;
 pub mod reason_for;
 pub mod solid_png;
 pub mod staged_artifact;
