@@ -36,7 +36,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             deliver::Media::Png
         };
         let capture = deliver::Capture {
-            path: path.clone(),
+            path,
             artifact: deliver::Artifact {
                 scene: String::from("manual"),
                 label: label.clone(),

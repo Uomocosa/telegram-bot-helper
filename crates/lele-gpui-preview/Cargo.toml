@@ -1,0 +1,34 @@
+[package]
+name = "lele-gpui-preview"
+version.workspace = true
+edition = "2024"
+description = "Headless GPUI capture proof for deterministic UI previews"
+license.workspace = true
+
+[lib]
+name = "lele_gpui_preview"
+
+[dependencies]
+atomic-delegate-macros.workspace = true
+gpui.workspace = true
+gpui_platform.workspace = true
+gpui_wgpu.workspace = true
+image.workspace = true
+lele-preview-core.workspace = true
+
+[lints.clippy]
+pedantic = { level = "deny", priority = -1 }
+nursery = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+exit = "deny"
+as_conversions = "deny"
+arithmetic_side_effects = "deny"
+indexing_slicing = "deny"
+unchecked_time_subtraction = "deny"
+panic_in_result_fn = "deny"
+string_slice = "deny"
+unimplemented = "deny"
+todo = "deny"
+unreachable = "deny"

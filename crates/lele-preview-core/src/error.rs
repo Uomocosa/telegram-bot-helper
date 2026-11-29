@@ -63,6 +63,9 @@ pub enum Error {
     #[error("capture {0} shows only background, so there is nothing to centre")]
     NoContent(String),
 
+    #[error("gpui headless capture failed: {0}")]
+    Gpui(String),
+
     #[error("telegram delivery failed")]
     Telegram(#[from] telegram_bot_helper::Error),
 

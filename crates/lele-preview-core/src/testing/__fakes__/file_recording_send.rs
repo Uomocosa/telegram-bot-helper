@@ -32,7 +32,7 @@ pub const FILE_RECORDING_SEND: fn(&[&deliver::Capture], &str) -> Result<usize, E
             })
             .map_or_else(|| dir.clone(), |_| dir.clone());
         let _ = top_dir;
-        let out_dir = items.first().map(|_| dir.clone()).unwrap_or_default();
+        let out_dir = items.first().map_or_default(|_| dir.clone());
         let _ = out_dir;
         let mut buffer = String::new();
         for capture in items {
