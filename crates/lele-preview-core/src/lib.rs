@@ -9,12 +9,15 @@ pub mod deliver;
 pub mod error;
 pub use error::Error;
 pub mod layout;
+pub mod pipeline;
 pub mod preview;
 pub mod report;
 pub use report::Report;
 pub mod scene;
 pub mod testing;
 pub mod timeline;
+#[path = "../__traits__/mod.rs"]
+pub mod traits;
 
 #[path = "../__methods__/mod.rs"]
 mod methods;

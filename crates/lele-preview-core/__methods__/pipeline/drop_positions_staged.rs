@@ -1,11 +1,11 @@
 use std::path::Path;
 
 use crate::deliver;
+use crate::pipeline;
 use crate::preview;
-use crate::scene;
 
 pub fn drop_positions_staged(
-    scene: &scene::Scene,
+    spec: &pipeline::SceneSpec,
     fresh: &mut deliver::FreshDelivery,
     positions: &[(usize, bool)],
     config: &preview::Config,
@@ -14,16 +14,16 @@ pub fn drop_positions_staged(
     for (position, is_clip) in positions {
         if *is_clip {
             if let Some(clip) = fresh.clip.as_mut() {
-                clip.drop_staged_file(staging_root, &scene.name);
+                clip.drop_staged_file(staging_root, &spec.name);
                 let delivered = clip.artifact.delivered_path(&config.out_dir);
                 clip.path.clone_from(&delivered);
-                clip.clear_unsent_entry(&config.out_dir, &scene.name);
+                clip.clear_unsent_entry(&config.out_dir, &spec.name);
             }
         } else if let Some(capture) = fresh.captures.get_mut(*position) {
-            capture.drop_staged_file(staging_root, &scene.name);
+            capture.drop_staged_file(staging_root, &spec.name);
             let delivered = capture.artifact.delivered_path(&config.out_dir);
             capture.path.clone_from(&delivered);
-            capture.clear_unsent_entry(&config.out_dir, &scene.name);
+            capture.clear_unsent_entry(&config.out_dir, &spec.name);
         }
     }
 }
@@ -34,12 +34,19 @@ mod tests {
 
     use super::drop_positions_staged;
     use crate::deliver;
+    use crate::pipeline;
     use crate::preview;
+    use crate::scene;
     use crate::testing::capture;
-    use crate::testing::scene_with;
 
     #[test]
     fn test_usage() {
+        let spec = |name: &str| pipeline::SceneSpec {
+            name: String::from(name),
+            kind: scene::Kind::System,
+            states: Vec::new(),
+            timeline: None,
+        };
         let dir = tempfile::tempdir().unwrap();
         let out = dir.path().join("out");
         let staging = dir.path().join("staging");
@@ -73,7 +80,7 @@ mod tests {
             ..preview::Config::default()
         };
         drop_positions_staged(
-            &scene_with("ui", &[], None),
+            &spec("ui"),
             &mut fresh,
             &[(0, false), (0, true)],
             &config,

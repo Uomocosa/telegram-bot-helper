@@ -15,7 +15,7 @@ pub struct FreshDelivery {
 
 #[atomic_delegates]
 impl FreshDelivery {
-    pub fn try_from_report_and_baseline(
+    pub(crate) fn try_from_report_and_baseline(
         report: &Report,
         out_dir: &std::path::Path,
         fps: u32,
@@ -26,9 +26,9 @@ impl FreshDelivery {
 
 #[atomic_delegates]
 impl FreshDelivery {
-    pub fn all_positions(&self) -> Vec<(usize, bool)> {}
-    pub fn chunk_refs<'a>(&'a self, chunk: &[(usize, bool)]) -> Vec<&'a deliver::Capture> {}
-    pub fn chunk_is_sendable(&self, chunk: &[(usize, bool)]) -> bool {}
+    pub(crate) fn all_positions(&self) -> Vec<(usize, bool)> {}
+    pub(crate) fn chunk_refs<'a>(&'a self, chunk: &[(usize, bool)]) -> Vec<&'a deliver::Capture> {}
+    pub(crate) fn chunk_is_sendable(&self, chunk: &[(usize, bool)]) -> bool {}
 }
 
 #[cfg(test)]

@@ -1,24 +1,24 @@
 use crate::Error;
 use crate::deliver;
+use crate::pipeline;
 use crate::preview;
 use crate::report::Report;
-use crate::scene;
 
 pub fn deliver_report(
-    scene: &scene::Scene,
+    spec: &pipeline::SceneSpec,
     report: &mut Report,
     config: &preview::Config,
 ) -> Result<usize, Error> {
-    let staging_root = deliver::Artifact::staging_root(&config.out_dir, &scene.name);
-    let _held = deliver::Artifact::acquire_scene_lock(&config.out_dir, &scene.name)?;
-    let log = deliver::DeliveryLog::from_out_dir_and_scene(&config.out_dir, &scene.name);
-    let fps = match scene.timeline.as_ref() {
+    let staging_root = deliver::Artifact::staging_root(&config.out_dir, &spec.name);
+    let _held = deliver::Artifact::acquire_scene_lock(&config.out_dir, &spec.name)?;
+    let log = deliver::DeliveryLog::from_out_dir_and_scene(&config.out_dir, &spec.name);
+    let fps = match spec.timeline.as_ref() {
         Some(spec) => spec.fps,
         None if report.clip.is_some() => {
             let _ = std::fs::remove_dir_all(&staging_root);
             return Err(Error::Scene(format!(
                 "scene `{}` has a clip but no timeline",
-                scene.name
+                spec.name
             )));
         }
         None => 0,
@@ -57,7 +57,13 @@ pub fn deliver_report(
     if dry {
         log.record_skip("dry_run");
         let positions = fresh.all_positions();
-        scene.stash_positions_to_unsent(&mut fresh, &positions, config, &staging_root);
+        pipeline::Pipeline::stash_positions_to_unsent(
+            spec,
+            &mut fresh,
+            &positions,
+            config,
+            &staging_root,
+        );
         report.sync_paths_from_fresh(&fresh);
         let _ = std::fs::remove_dir_all(&staging_root);
         return Ok(0);
@@ -71,12 +77,24 @@ pub fn deliver_report(
     if !resend && !sendable {
         log.record_skip("nothing_sendable");
         let positions = fresh.all_positions();
-        scene.drop_positions_staged(&mut fresh, &positions, config, &staging_root);
+        pipeline::Pipeline::drop_positions_staged(
+            spec,
+            &mut fresh,
+            &positions,
+            config,
+            &staging_root,
+        );
         report.sync_paths_from_fresh(&fresh);
         let _ = std::fs::remove_dir_all(&staging_root);
         return Ok(0);
     }
-    let sent = match scene.send_fresh_delivery_and_record(&mut fresh, config, &staging_root, &log) {
+    let sent = match pipeline::Pipeline::send_fresh_delivery_and_record(
+        spec,
+        &mut fresh,
+        config,
+        &staging_root,
+        &log,
+    ) {
         Ok(sent) => sent,
         Err(error) => {
             report.sync_paths_from_fresh(&fresh);
@@ -93,9 +111,10 @@ pub fn deliver_report(
 mod tests {
     use crate::Report;
     use crate::deliver;
+    use crate::pipeline;
+    use crate::scene;
     use crate::testing::config_with;
     use crate::testing::recording_send;
-    use crate::testing::scene_with;
     use crate::testing::staging_capture;
 
     use super::deliver_report;
@@ -108,12 +127,14 @@ mod tests {
             captures: vec![staged],
             clip: None,
         };
-        let sent = deliver_report(
-            &scene_with("ui", &[], None),
-            &mut report,
-            &config_with(dir.path(), recording_send),
-        )
-        .unwrap();
+        let spec = pipeline::SceneSpec {
+            name: String::from("ui"),
+            kind: scene::Kind::System,
+            states: Vec::new(),
+            timeline: None,
+        };
+        let sent =
+            deliver_report(&spec, &mut report, &config_with(dir.path(), recording_send)).unwrap();
         assert_eq!(sent, 1);
     }
 }

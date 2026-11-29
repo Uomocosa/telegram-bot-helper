@@ -1,24 +1,15 @@
 use crate::Error;
-use crate::deliver;
+use crate::PreviewApp;
 use crate::preview;
 use crate::report::Report;
 use crate::scene;
+use lele_preview_core::pipeline;
 
 pub fn build_report(scene: &scene::Scene, config: &preview::Config) -> Result<Report, Error> {
     scene.check()?;
-    let staging_root = deliver::Artifact::staging_root(&config.out_dir, &scene.name);
-    let _ = std::fs::remove_dir_all(&staging_root);
-    std::fs::create_dir_all(&staging_root).map_err(Error::Io)?;
-    let rendered = scene.render_states(config, &staging_root)?;
-    let captures = deliver::Capture::collect(
-        &scene.name,
-        scene.kind,
-        &rendered,
-        &config.out_dir,
-        &config.drift,
-    )?;
-    let clip = scene.build_clip(config, &staging_root)?;
-    Ok(Report { captures, clip })
+    let spec = scene.spec();
+    let mut capturer = PreviewApp::from_scene(scene, config);
+    pipeline::Pipeline::build_report(&spec, config, &mut capturer)
 }
 
 #[cfg(test)]

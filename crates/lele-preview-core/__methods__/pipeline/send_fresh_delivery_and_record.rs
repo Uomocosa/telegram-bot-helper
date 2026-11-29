@@ -1,12 +1,12 @@
 use crate::Error;
 use crate::deliver;
+use crate::pipeline;
 use crate::preview;
-use crate::scene;
 
 const ALBUM_LIMIT: usize = 10;
 
 pub fn send_fresh_delivery_and_record(
-    scene: &scene::Scene,
+    spec: &pipeline::SceneSpec,
     fresh: &mut deliver::FreshDelivery,
     config: &preview::Config,
     staging_root: &std::path::Path,
@@ -29,14 +29,14 @@ pub fn send_fresh_delivery_and_record(
         if let Some(clip) = fresh.clip.as_ref() {
             all_refs.push(clip);
         }
-        deliver::Capture::caption(scene.kind, &scene.name, &all_refs)
+        deliver::Capture::caption(spec.kind, &spec.name, &all_refs)
     };
     let mut total: usize = 0;
     let resend_all = deliver::Capture::is_resend_all_requested();
     let chunks: Vec<&[(usize, bool)]> = order.chunks(ALBUM_LIMIT).collect();
     for (chunk_index, chunk) in chunks.iter().enumerate() {
         if !resend_all && !fresh.chunk_is_sendable(chunk) {
-            scene.drop_positions_staged(fresh, chunk, config, staging_root);
+            pipeline::Pipeline::drop_positions_staged(spec, fresh, chunk, config, staging_root);
             continue;
         }
         let refs = fresh.chunk_refs(chunk);
@@ -59,16 +59,41 @@ pub fn send_fresh_delivery_and_record(
         drop(refs);
         match send_result {
             Ok(0) => {
-                scene.stash_positions_to_unsent(fresh, chunk, config, staging_root);
+                pipeline::Pipeline::stash_positions_to_unsent(
+                    spec,
+                    fresh,
+                    chunk,
+                    config,
+                    staging_root,
+                );
             }
             Ok(sent) => {
                 total = total.saturating_add(sent);
-                scene.settle_positions_sent(fresh, chunk, config, staging_root, resend_all);
+                pipeline::Pipeline::settle_positions_sent(
+                    spec,
+                    fresh,
+                    chunk,
+                    config,
+                    staging_root,
+                    resend_all,
+                );
             }
             Err(error) => {
-                scene.stash_positions_to_unsent(fresh, chunk, config, staging_root);
+                pipeline::Pipeline::stash_positions_to_unsent(
+                    spec,
+                    fresh,
+                    chunk,
+                    config,
+                    staging_root,
+                );
                 for rest in chunks.iter().skip(chunk_index.saturating_add(1)) {
-                    scene.stash_positions_to_unsent(fresh, rest, config, staging_root);
+                    pipeline::Pipeline::stash_positions_to_unsent(
+                        spec,
+                        fresh,
+                        rest,
+                        config,
+                        staging_root,
+                    );
                 }
                 return Err(error);
             }
@@ -80,9 +105,10 @@ pub fn send_fresh_delivery_and_record(
 #[cfg(test)]
 mod tests {
     use crate::deliver;
+    use crate::pipeline;
+    use crate::scene;
     use crate::testing::config_with;
     use crate::testing::recording_send;
-    use crate::testing::scene_with;
     use crate::testing::staging_capture;
 
     use super::send_fresh_delivery_and_record;
@@ -92,7 +118,12 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let staging_root = deliver::Artifact::staging_root(dir.path(), "ui");
         let config = config_with(dir.path(), recording_send);
-        let scene = scene_with("ui", &[], None);
+        let spec = pipeline::SceneSpec {
+            name: String::from("ui"),
+            kind: scene::Kind::System,
+            states: Vec::new(),
+            timeline: None,
+        };
         let mut fresh = deliver::FreshDelivery {
             captures: vec![staging_capture(
                 dir.path(),
@@ -109,7 +140,7 @@ mod tests {
             clip_reason: None,
         };
         let log = deliver::DeliveryLog::from_out_dir_and_scene(dir.path(), "ui");
-        let sent = send_fresh_delivery_and_record(&scene, &mut fresh, &config, &staging_root, &log)
+        let sent = send_fresh_delivery_and_record(&spec, &mut fresh, &config, &staging_root, &log)
             .unwrap();
         assert_eq!(sent, 1);
     }

@@ -35,15 +35,19 @@ impl Capture {
     pub fn send_group(items: &[&Capture], caption: &str) -> Result<usize, Error> {}
     #[must_use]
     pub fn caption(kind: scene::Kind, scene_name: &str, items: &[&Self]) -> String {}
-    pub fn drop_staged_file(&self, staging_root: &std::path::Path, scene_name: &str) {}
-    pub fn stash_staged_to_unsent(
+}
+
+#[atomic_delegates]
+impl Capture {
+    pub(crate) fn drop_staged_file(&self, staging_root: &std::path::Path, scene_name: &str) {}
+    pub(crate) fn stash_staged_to_unsent(
         &mut self,
         out_dir: &std::path::Path,
         scene_name: &str,
         staging_root: &std::path::Path,
     ) -> Result<(), Error> {
     }
-    pub fn promote_staged_to_delivered(
+    pub(crate) fn promote_staged_to_delivered(
         &mut self,
         out_dir: &std::path::Path,
         scene_name: &str,
@@ -51,11 +55,7 @@ impl Capture {
         resend_all: bool,
     ) -> Result<(), Error> {
     }
-    pub fn clear_unsent_entry(&self, out_dir: &std::path::Path, scene_name: &str) {}
-}
-
-#[atomic_delegates]
-impl Capture {
+    pub(crate) fn clear_unsent_entry(&self, out_dir: &std::path::Path, scene_name: &str) {}
     pub(crate) fn send_album(items: &[&Capture], caption: &str) -> Result<usize, Error> {}
 }
 

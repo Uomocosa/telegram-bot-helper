@@ -29,6 +29,12 @@ mod tests {
             app,
             target: Handle::default(),
             config: preview::Config::default(),
+            build: |_| {},
+            state_applies: Vec::new(),
+            timeline_apply: None,
+            lead_in_frames: 0,
+            advance_count: 0,
+            is_warmed: false,
         };
         advance(&mut preview_app, Duration::ZERO);
         let primed = preview_app.app.world().resource::<Time<Real>>().elapsed();

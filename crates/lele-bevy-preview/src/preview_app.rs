@@ -9,17 +9,33 @@ use crate::Error;
 use crate::basic;
 use crate::preview;
 use crate::scene;
+use lele_preview_core::traits::Capturer;
+
+type StateApplies = Vec<(String, fn(&mut World))>;
 
 pub struct PreviewApp {
     pub app: App,
     pub target: Handle<Image>,
     pub config: preview::Config,
+    pub(crate) build: fn(&mut App),
+    pub(crate) state_applies: StateApplies,
+    pub(crate) timeline_apply: Option<fn(&mut World)>,
+    pub(crate) lead_in_frames: u32,
+    pub(crate) advance_count: u32,
+    pub(crate) is_warmed: bool,
 }
 
 #[atomic_delegates]
 impl PreviewApp {
     #[must_use]
     pub fn from_scene(scene: &scene::Scene, config: &preview::Config) -> Self {}
+}
+
+#[atomic_delegates]
+impl Capturer for PreviewApp {
+    fn capture_state(&mut self, label: &str, out: &Path) -> Result<image::RgbaImage, Error> {}
+    fn advance(&mut self, step: Duration) {}
+    fn capture_frame(&mut self, out: &Path) -> Result<image::RgbaImage, Error> {}
 }
 
 #[atomic_delegates]

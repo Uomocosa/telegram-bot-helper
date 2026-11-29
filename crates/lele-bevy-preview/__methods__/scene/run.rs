@@ -1,13 +1,15 @@
 use crate::Error;
+use crate::PreviewApp;
 use crate::preview;
 use crate::report::Report;
 use crate::scene;
+use lele_preview_core::pipeline;
 
 pub fn run(scene: &scene::Scene, config: &preview::Config) -> Result<Report, Error> {
-    let mut report = scene.build_report(config)?;
-    scene.deliver_report(&mut report, config)?;
-    scene::Scene::announce_artifacts(&report.captures, report.clip.as_ref());
-    Ok(report)
+    scene.check()?;
+    let spec = scene.spec();
+    let mut capturer = PreviewApp::from_scene(scene, config);
+    pipeline::Pipeline::run(&spec, config, &mut capturer)
 }
 
 #[cfg(test)]

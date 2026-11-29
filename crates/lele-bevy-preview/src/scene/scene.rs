@@ -2,6 +2,7 @@ use std::path::PathBuf;
 
 use atomic_delegate_macros::atomic_delegates;
 use bevy::prelude::App;
+use lele_preview_core::pipeline;
 
 use crate::Error;
 use crate::deliver;
@@ -22,8 +23,6 @@ pub struct Scene {
 impl Scene {
     pub fn centered_root() -> bevy::prelude::Node {}
     pub fn hover<C: bevy::prelude::Component>(world: &mut bevy::prelude::World) {}
-    #[must_use]
-    pub fn scratch_dir(&self, config: &preview::Config) -> PathBuf {}
     pub fn check(&self) -> Result<(), Error> {}
     pub fn render_states(
         &self,
@@ -44,25 +43,19 @@ impl Scene {
     ) -> Result<Option<deliver::Capture>, Error> {
     }
     pub fn build_report(&self, config: &preview::Config) -> Result<Report, Error> {}
-    pub fn deliver_report(
-        &self,
-        report: &mut Report,
-        config: &preview::Config,
-    ) -> Result<usize, Error> {
-    }
     pub fn run(&self, config: &preview::Config) -> Result<Report, Error> {}
+}
+
+#[rustfmt::skip]
+impl Scene {
+    #[must_use]
+    pub fn scratch_dir(&self, config: &preview::Config) -> PathBuf { pipeline::Pipeline::scratch_dir(&self.spec(), config) }
+    pub fn deliver_report(&self, report: &mut Report, config: &preview::Config) -> Result<usize, Error> { pipeline::Pipeline::deliver_report(&self.spec(), report, config) }
 }
 
 #[atomic_delegates]
 impl Scene {
-    pub(crate) fn send_fresh_delivery_and_record(
-        &self,
-        fresh: &mut deliver::FreshDelivery,
-        config: &preview::Config,
-        staging_root: &std::path::Path,
-        log: &deliver::DeliveryLog,
-    ) -> Result<usize, Error> {
-    }
+    pub(crate) fn spec(&self) -> pipeline::SceneSpec {}
     pub(crate) fn check_timeline(&self) -> Result<(), Error> {}
     pub(crate) fn render_state_in_fresh_app(
         &self,
@@ -70,36 +63,6 @@ impl Scene {
         state: &scene::State,
         out: &std::path::Path,
     ) -> Result<String, Error> {
-    }
-    pub(crate) fn announce_artifacts(
-        captures: &[deliver::Capture],
-        clip: Option<&deliver::Capture>,
-    ) {
-    }
-    pub(crate) fn stash_positions_to_unsent(
-        &self,
-        fresh: &mut deliver::FreshDelivery,
-        positions: &[(usize, bool)],
-        config: &preview::Config,
-        staging_root: &std::path::Path,
-    ) {
-    }
-    pub(crate) fn settle_positions_sent(
-        &self,
-        fresh: &mut deliver::FreshDelivery,
-        positions: &[(usize, bool)],
-        config: &preview::Config,
-        staging_root: &std::path::Path,
-        resend_all: bool,
-    ) {
-    }
-    pub(crate) fn drop_positions_staged(
-        &self,
-        fresh: &mut deliver::FreshDelivery,
-        positions: &[(usize, bool)],
-        config: &preview::Config,
-        staging_root: &std::path::Path,
-    ) {
     }
 }
 

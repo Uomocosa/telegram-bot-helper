@@ -14,6 +14,16 @@ pub fn from_scene(scene: &scene::Scene, config: &preview::Config) -> PreviewApp 
         app,
         target,
         config: config.clone(),
+        build: scene.build,
+        state_applies: scene
+            .states
+            .iter()
+            .map(|state| (state.label.clone(), state.apply))
+            .collect(),
+        timeline_apply: scene.timeline.as_ref().map(|timeline| timeline.apply),
+        lead_in_frames: config.lead_in_frames,
+        advance_count: 0,
+        is_warmed: false,
     }
 }
 

@@ -38,7 +38,7 @@ impl Report {
 }
 
 impl Report {
-    pub fn sync_paths_from_fresh(&mut self, fresh: &deliver::FreshDelivery) {
+    pub(crate) fn sync_paths_from_fresh(&mut self, fresh: &deliver::FreshDelivery) {
         for (slot, capture) in self.captures.iter_mut().zip(fresh.captures.iter()) {
             slot.path.clone_from(&capture.path);
             slot.status = capture.status;
