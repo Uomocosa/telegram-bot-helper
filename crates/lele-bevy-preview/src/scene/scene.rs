@@ -71,14 +71,6 @@ impl Scene {
         out: &std::path::Path,
     ) -> Result<String, Error> {
     }
-    pub(crate) fn ffmpeg_encode(
-        frames: &[PathBuf],
-        fps: u32,
-        out: &std::path::Path,
-        scratch: &std::path::Path,
-    ) -> Result<PathBuf, Error> {
-    }
-    pub(crate) fn ffmpeg_binary() -> String {}
     pub(crate) fn announce_artifacts(
         captures: &[deliver::Capture],
         clip: Option<&deliver::Capture>,
@@ -114,6 +106,7 @@ impl Scene {
 #[rustfmt::skip]
 impl Scene {
     pub(crate) fn clip_hash(fps: u32, frame_hashes: &[String]) -> String { deliver::Artifact::clip_hash(fps, frame_hashes) }
+    pub(crate) fn ffmpeg_encode(frames: &[PathBuf], fps: u32, out: &std::path::Path, scratch: &std::path::Path) -> Result<PathBuf, Error> { lele_preview_core::timeline::ClipSpec::ffmpeg_encode(frames, fps, out, scratch) }
 }
 
 #[cfg(test)]

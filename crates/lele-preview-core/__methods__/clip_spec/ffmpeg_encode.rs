@@ -2,7 +2,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use crate::Error;
-use crate::scene;
+use crate::timeline;
 
 pub fn ffmpeg_encode(
     frames: &[PathBuf],
@@ -18,7 +18,7 @@ pub fn ffmpeg_encode(
     }
     std::fs::create_dir_all(scratch).map_err(Error::Io)?;
     let destination = out.to_path_buf();
-    let status = Command::new(scene::Scene::ffmpeg_binary())
+    let status = Command::new(timeline::ClipSpec::ffmpeg_binary())
         .arg("-y")
         .arg("-framerate")
         .arg(fps.to_string())

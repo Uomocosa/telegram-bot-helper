@@ -1,36 +1,28 @@
+use lele_preview_core::timeline;
+
 use crate::Error;
 use crate::scene;
-use crate::scene::{MAX_FPS, MAX_TIMELINE_FRAMES};
 
 pub fn check_timeline(scene: &scene::Scene) -> Result<(), Error> {
-    let Some(timeline) = scene.timeline.as_ref() else {
+    let Some(declared) = scene.timeline.as_ref() else {
         return Ok(());
     };
-    if timeline.frames == 0 {
-        return Err(Error::Scene(format!(
-            "scene `{}` timeline `{}` declares zero frames",
-            scene.name, timeline.label
-        )));
-    }
-    if timeline.frames > MAX_TIMELINE_FRAMES {
-        return Err(Error::Scene(format!(
-            "scene `{}` timeline `{}` declares {} frames, over the cap of {MAX_TIMELINE_FRAMES}",
-            scene.name, timeline.label, timeline.frames
-        )));
-    }
-    if timeline.fps == 0 || timeline.fps > MAX_FPS {
-        return Err(Error::Scene(format!(
-            "scene `{}` timeline `{}` fps {} is outside 1..={MAX_FPS}",
-            scene.name, timeline.label, timeline.fps
-        )));
-    }
-    Ok(())
+    let spec = timeline::ClipSpec {
+        label: declared.label.clone(),
+        frames: declared.frames,
+        fps: declared.fps,
+    };
+    spec.check(&scene.name)
 }
 
 #[cfg(test)]
 mod tests {
     use super::check_timeline;
+    use crate::Error;
     use crate::scene;
+    use crate::testing::noop;
+    use crate::testing::scene_with;
+    use crate::testing::timeline_with;
 
     #[test]
     fn test_usage() {
@@ -42,5 +34,7 @@ mod tests {
             timeline: None,
         };
         assert!(check_timeline(&scene).is_ok());
+        let zero = scene_with("ui", &["rest"], Some(timeline_with("clip", 0, 30, noop)));
+        assert!(matches!(check_timeline(&zero), Err(Error::Scene(_))));
     }
 }
