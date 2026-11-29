@@ -444,7 +444,7 @@ mod tests {
             .path()
             .join(basic::constants::UNSENT_DIR)
             .join("ui__one.png");
-        solid_png(&stale_unsent, 90, 90, 90);
+        let _ = solid_png(&stale_unsent, 90, 90, 90);
         assert!(stale_unsent.exists());
         let staged = staging_capture(dir.path(), "ui", "one", 10, 10, 10, deliver::Status::Same);
         let mut report = Report {
@@ -587,7 +587,7 @@ mod tests {
             deliver::Status::Same,
             "re-encoded mp4 with identical frames stays Same"
         );
-        solid_png(&frames_dir.join("frame-0001.png"), 99, 1, 1);
+        let _ = solid_png(&frames_dir.join("frame-0001.png"), 99, 1, 1);
         assert_eq!(
             artifact
                 .clip_status_against_baseline(dir.path(), fps)
@@ -604,7 +604,7 @@ mod tests {
             "missing frames folder is New"
         );
         std::fs::create_dir_all(&frames_dir).unwrap();
-        solid_png(&frames_dir.join("frame-0000.png"), 20, 20, 20);
+        let _ = solid_png(&frames_dir.join("frame-0000.png"), 20, 20, 20);
         let _ = std::fs::remove_file(&mp4);
         assert_eq!(
             artifact

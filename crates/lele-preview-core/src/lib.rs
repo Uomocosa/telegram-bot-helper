@@ -11,6 +11,7 @@ pub use error::Error;
 pub mod layout;
 pub mod preview;
 pub mod scene;
+pub mod testing;
 pub mod timeline;
 
 #[path = "../__methods__/mod.rs"]

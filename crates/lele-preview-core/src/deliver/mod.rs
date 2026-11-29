@@ -5,8 +5,10 @@ pub use basic::constants::HASH_CHARS;
 pub use basic::enums::{Media, Status};
 pub use basic::structs::{ChangedRegion, PixelDiff};
 
+pub mod artifact;
 pub mod drift_tolerance;
 pub mod reason;
 
+pub use artifact::Artifact;
 pub use drift_tolerance::DriftTolerance;
 pub use reason::Reason;

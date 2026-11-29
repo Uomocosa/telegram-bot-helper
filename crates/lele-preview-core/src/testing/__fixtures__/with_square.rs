@@ -1,5 +1,6 @@
 use crate::testing;
 
+#[must_use]
 pub fn with_square(x_start: u32, y_start: u32) -> image::RgbaImage {
     let mut image = testing::canvas(24, 24);
     for y in y_start..y_start.saturating_add(10) {

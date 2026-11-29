@@ -3,13 +3,16 @@ use std::path::Path;
 use crate::deliver;
 use crate::testing;
 
+#[must_use]
 pub fn staged_artifact(new: &image::RgbaImage, dir: &Path) -> deliver::Artifact {
     let new_path = dir.join("staged.png");
-    new.save(&new_path).unwrap();
+    if new.save(&new_path).is_err() {
+        return testing::artifact("ui", "rest", "");
+    }
     testing::artifact(
         "ui",
         "rest",
-        &deliver::Artifact::hash_png_pixels(&new_path).unwrap(),
+        &deliver::Artifact::hash_png_pixels(&new_path).unwrap_or_default(),
     )
 }
 

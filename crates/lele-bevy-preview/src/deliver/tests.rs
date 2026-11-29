@@ -102,7 +102,7 @@ mod tests {
     fn test_usage_different_pixels_is_changed() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("ui__rest.png");
-        solid_png(&path, 1, 2, 3);
+        let _ = solid_png(&path, 1, 2, 3);
         let staged = dir.path().join("staged.png");
         let staged_hash = solid_png(&staged, 4, 5, 6);
         let current = artifact("ui", "rest", &staged_hash);

@@ -1,0 +1,9 @@
+pub mod artifact;
+pub mod canvas;
+pub mod reason_for;
+pub mod solid_png;
+pub mod staged_artifact;
+pub mod with_bordered_square;
+pub mod with_horizontal_border;
+pub mod with_square;
+pub mod with_vertical_border;

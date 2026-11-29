@@ -1,5 +1,6 @@
 use crate::testing;
 
+#[must_use]
 pub fn with_bordered_square(colour: image::Rgba<u8>) -> image::RgbaImage {
     let mut image = testing::canvas(24, 24);
     for y in 0..24 {

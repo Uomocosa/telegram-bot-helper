@@ -1,4 +1,3 @@
-pub mod artifact;
 pub mod capture;
 pub mod captured_image;
 pub mod delivery_log;

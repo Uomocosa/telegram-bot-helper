@@ -1,4 +1,5 @@
 mod acquire_scene_lock;
+mod clip_hash;
 mod clip_reason_against_baseline;
 mod clip_status_against_baseline;
 mod file_name;
@@ -16,6 +17,7 @@ mod status_against_baseline_with;
 mod unsent_frames_dir;
 mod unsent_path;
 pub use acquire_scene_lock::acquire_scene_lock;
+pub use clip_hash::clip_hash;
 pub use clip_reason_against_baseline::clip_reason_against_baseline;
 pub use clip_status_against_baseline::clip_status_against_baseline;
 pub use file_name::file_name;

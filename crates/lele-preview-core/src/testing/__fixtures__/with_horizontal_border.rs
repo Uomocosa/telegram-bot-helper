@@ -1,5 +1,6 @@
 use crate::testing;
 
+#[must_use]
 pub fn with_horizontal_border(y: u32) -> image::RgbaImage {
     let mut image = testing::canvas(24, 24);
     for x in 0..24 {

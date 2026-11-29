@@ -1,5 +1,6 @@
 use crate::testing;
 
+#[must_use]
 pub fn with_vertical_border(x: u32) -> image::RgbaImage {
     let mut image = testing::canvas(24, 24);
     for y in 0..24 {

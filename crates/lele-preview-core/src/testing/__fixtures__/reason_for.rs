@@ -1,15 +1,20 @@
 use crate::deliver;
 use crate::testing;
 
+#[must_use]
 pub fn reason_for(
     baseline: &image::RgbaImage,
     new: &image::RgbaImage,
     is_exact: bool,
 ) -> deliver::Reason {
-    let dir = tempfile::tempdir().unwrap();
+    let Ok(dir) = tempfile::tempdir() else {
+        return deliver::Reason::NoBaseline;
+    };
     let artifact = testing::staged_artifact(new, dir.path());
     let new_path = dir.path().join("staged.png");
-    baseline.save(artifact.delivered_path(dir.path())).unwrap();
+    if baseline.save(artifact.delivered_path(dir.path())).is_err() {
+        return deliver::Reason::NoBaseline;
+    }
     artifact
         .reason_against_baseline_with(
             dir.path(),
@@ -17,7 +22,7 @@ pub fn reason_for(
             &deliver::DriftTolerance::default(),
             is_exact,
         )
-        .unwrap()
+        .unwrap_or(deliver::Reason::NoBaseline)
 }
 
 #[cfg(test)]

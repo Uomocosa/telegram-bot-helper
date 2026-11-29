@@ -3581,6 +3581,7 @@ name = "lele-preview-core"
 version = "0.0.20"
 dependencies = [
  "atomic-delegate-macros",
+ "blake3",
  "image",
  "telegram-bot-helper",
  "tempfile",

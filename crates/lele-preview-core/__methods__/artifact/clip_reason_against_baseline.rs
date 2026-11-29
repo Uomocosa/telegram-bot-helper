@@ -2,7 +2,6 @@ use std::path::Path;
 
 use crate::Error;
 use crate::deliver;
-use crate::scene;
 
 pub fn clip_reason_against_baseline(
     artifact: &deliver::Artifact,
@@ -41,7 +40,7 @@ pub fn clip_reason_against_baseline(
         let hash = deliver::Artifact::hash_png_pixels(&path)?;
         frame_hashes.push(hash);
     }
-    let baseline = scene::Scene::clip_hash(fps, &frame_hashes);
+    let baseline = deliver::Artifact::clip_hash(fps, &frame_hashes);
     if baseline == artifact.pixel_hash {
         Ok(deliver::Reason::ClipHashEqual)
     } else {
@@ -53,7 +52,6 @@ pub fn clip_reason_against_baseline(
 mod tests {
     use super::clip_reason_against_baseline;
     use crate::deliver;
-    use crate::scene;
     use crate::testing::artifact;
     use crate::testing::solid_png;
 
@@ -97,7 +95,7 @@ mod tests {
         std::fs::create_dir_all(&frames_dir).unwrap();
         let first = solid_png(&frames_dir.join("0001.png"), 10, 0, 0);
         let second = solid_png(&frames_dir.join("0002.png"), 20, 0, 0);
-        let pixel_hash = scene::Scene::clip_hash(30, &[first, second]);
+        let pixel_hash = deliver::Artifact::clip_hash(30, &[first, second]);
         let item = artifact("ui", "clip", &pixel_hash);
         assert_eq!(
             clip_reason_against_baseline(&item, dir.path(), 30).unwrap(),
@@ -115,7 +113,7 @@ mod tests {
         .unwrap();
         let frames_dir = deliver::Artifact::delivered_frames_dir(dir.path(), "ui");
         std::fs::create_dir_all(&frames_dir).unwrap();
-        solid_png(&frames_dir.join("0001.png"), 10, 0, 0);
+        let _ = solid_png(&frames_dir.join("0001.png"), 10, 0, 0);
         let item = artifact("ui", "clip", "stale-hash");
         assert_eq!(
             clip_reason_against_baseline(&item, dir.path(), 30).unwrap(),

@@ -1,3 +1,4 @@
+#[must_use]
 pub fn canvas(width: u32, height: u32) -> image::RgbaImage {
     image::RgbaImage::from_pixel(width, height, image::Rgba([10, 12, 16, 255]))
 }
