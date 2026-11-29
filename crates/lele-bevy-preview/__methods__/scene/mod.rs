@@ -1,6 +1,7 @@
 mod announce_artifacts;
 mod build_clip;
 mod build_report;
+mod caption;
 mod centered_root;
 mod check;
 mod check_timeline;
@@ -21,6 +22,7 @@ mod stash_positions_to_unsent;
 pub use announce_artifacts::announce_artifacts;
 pub use build_clip::build_clip;
 pub use build_report::build_report;
+pub use caption::caption;
 pub use centered_root::centered_root;
 pub use check::check;
 pub use check_timeline::check_timeline;

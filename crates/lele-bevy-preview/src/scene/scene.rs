@@ -55,6 +55,12 @@ impl Scene {
 
 #[atomic_delegates]
 impl Scene {
+    pub(crate) fn caption(
+        kind: scene::Kind,
+        scene_name: &str,
+        items: &[&deliver::Capture],
+    ) -> String {
+    }
     pub(crate) fn send_fresh_delivery_and_record(
         &self,
         fresh: &mut deliver::FreshDelivery,

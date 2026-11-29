@@ -29,7 +29,7 @@ pub fn send_fresh_delivery_and_record(
         if let Some(clip) = fresh.clip.as_ref() {
             all_refs.push(clip);
         }
-        scene.kind.caption(&scene.name, &all_refs)
+        scene::Scene::caption(scene.kind, &scene.name, &all_refs)
     };
     let mut total: usize = 0;
     let resend_all = deliver::Capture::is_resend_all_requested();

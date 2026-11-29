@@ -1,0 +1,31 @@
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Kind {
+    #[default]
+    System,
+    Component,
+    Plugin,
+    App,
+}
+
+impl Kind {
+    #[must_use]
+    pub const fn tag(self) -> &'static str {
+        match self {
+            Self::System => "[system]",
+            Self::Component => "[component]",
+            Self::Plugin => "[plugin]",
+            Self::App => "[app]",
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Kind;
+
+    #[test]
+    fn test_usage() {
+        assert_eq!(Kind::System.tag(), "[system]");
+        assert_eq!(Kind::App.tag(), "[app]");
+    }
+}
