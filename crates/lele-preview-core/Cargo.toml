@@ -1,0 +1,31 @@
+[package]
+name = "lele-preview-core"
+version.workspace = true
+edition = "2024"
+description = "Engine-neutral core for deterministic UI previews and change-gated Telegram delivery"
+license.workspace = true
+
+[lib]
+name = "lele_preview_core"
+
+[dependencies]
+image.workspace = true
+telegram-bot-helper.workspace = true
+thiserror.workspace = true
+
+[lints.clippy]
+pedantic = { level = "deny", priority = -1 }
+nursery = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+exit = "deny"
+as_conversions = "deny"
+arithmetic_side_effects = "deny"
+indexing_slicing = "deny"
+unchecked_time_subtraction = "deny"
+panic_in_result_fn = "deny"
+string_slice = "deny"
+unimplemented = "deny"
+todo = "deny"
+unreachable = "deny"

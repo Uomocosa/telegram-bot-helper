@@ -4,6 +4,7 @@ members = [
   "crates/telegram-bot-helper-macros",
   "crates/telegram-bot-helper",
   "crates/lele-bevy-preview",
+  "crates/lele-preview-core",
 ]
 
 [workspace.package]
@@ -13,6 +14,7 @@ license = "MIT OR Apache-2.0"
 [workspace.dependencies]
 telegram-bot-helper = { path = "crates/telegram-bot-helper" }
 telegram-bot-helper-macros = { path = "crates/telegram-bot-helper-macros" }
+lele-preview-core = { path = "crates/lele-preview-core" }
 
 atomic-delegate-macros = { git = "https://github.com/Uomocosa/lele-rust-linter", tag = "v0.0.16" }
 bevy = { version = "=0.20.1", default-features = false, features = ["2d", "ui"] }

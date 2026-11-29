@@ -27,6 +27,7 @@ lint:
     lele-lint --config lele.toml --sync-config --check crates/telegram-bot-helper
     lele-lint crates/telegram-bot-helper
     lele-lint crates/telegram-bot-helper-macros
+    lele-lint crates/lele-preview-core
     lele-lint crates/lele-bevy-preview
 
 bevy-lint:

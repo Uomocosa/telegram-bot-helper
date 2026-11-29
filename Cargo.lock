@@ -3568,11 +3568,21 @@ dependencies = [
  "blake3",
  "derive_more",
  "image",
+ "lele-preview-core",
  "rstest",
  "telegram-bot-helper",
  "tempfile",
  "thiserror 2.0.21",
  "tracing",
+]
+
+[[package]]
+name = "lele-preview-core"
+version = "0.0.20"
+dependencies = [
+ "image",
+ "telegram-bot-helper",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
