@@ -3580,6 +3580,7 @@ dependencies = [
 name = "lele-preview-core"
 version = "0.0.20"
 dependencies = [
+ "atomic-delegate-macros",
  "image",
  "telegram-bot-helper",
  "thiserror 2.0.21",

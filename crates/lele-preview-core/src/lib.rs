@@ -5,6 +5,10 @@ mod basic;
 
 pub use basic::constants::{LOCKS_DIR, LOG_DIR, NO_CREDENTIALS, STAGING_DIR, UNSENT_DIR};
 
+pub mod deliver;
 pub mod error;
 pub use error::Error;
+
+#[path = "../__methods__/mod.rs"]
+mod methods;
 // no test_usage necessary

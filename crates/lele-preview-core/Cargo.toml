@@ -9,6 +9,7 @@ license.workspace = true
 name = "lele_preview_core"
 
 [dependencies]
+atomic-delegate-macros.workspace = true
 image.workspace = true
 telegram-bot-helper.workspace = true
 thiserror.workspace = true
