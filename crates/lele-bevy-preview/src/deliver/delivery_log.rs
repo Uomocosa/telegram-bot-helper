@@ -25,6 +25,7 @@ impl DeliveryLog {
         capture: &deliver::Capture,
         reason: deliver::Reason,
         diff: Option<&deliver::PixelDiff>,
+        drift: &deliver::DriftTolerance,
     ) {
     }
     pub fn record_send(
@@ -52,6 +53,13 @@ impl DeliveryLog {
     pub(crate) fn sanitized_field(value: &str) -> String {}
     #[must_use]
     pub(crate) fn boxes_word(diff: &deliver::PixelDiff) -> String {}
+    pub(crate) fn write_diff_png(
+        &self,
+        capture: &deliver::Capture,
+        diff: &deliver::PixelDiff,
+        drift: &deliver::DriftTolerance,
+    ) -> Option<String> {
+    }
 }
 
 #[cfg(test)]

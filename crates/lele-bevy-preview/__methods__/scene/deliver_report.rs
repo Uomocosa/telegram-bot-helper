@@ -42,10 +42,10 @@ pub fn deliver_report(
             .copied()
             .unwrap_or(deliver::Reason::NoBaseline);
         let diff = fresh.diffs.get(index).and_then(|found| found.as_ref());
-        log.record_decision(capture, reason, diff);
+        log.record_decision(capture, reason, diff, &config.drift);
     }
     if let (Some(clip), Some(reason)) = (fresh.clip.as_ref(), fresh.clip_reason) {
-        log.record_decision(clip, reason, None);
+        log.record_decision(clip, reason, None, &config.drift);
     }
     for (slot, capture) in report.captures.iter_mut().zip(fresh.captures.iter()) {
         slot.status = capture.status;
