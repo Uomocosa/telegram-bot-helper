@@ -5210,6 +5210,7 @@ name = "lele-gpui-preview"
 version = "0.0.20"
 dependencies = [
  "atomic-delegate-macros",
+ "derive_more",
  "gpui",
  "gpui_platform",
  "gpui_wgpu",

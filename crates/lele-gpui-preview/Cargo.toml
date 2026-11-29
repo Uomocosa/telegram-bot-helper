@@ -10,6 +10,7 @@ name = "lele_gpui_preview"
 
 [dependencies]
 atomic-delegate-macros.workspace = true
+derive_more.workspace = true
 gpui.workspace = true
 gpui_platform.workspace = true
 gpui_wgpu.workspace = true

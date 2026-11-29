@@ -16,6 +16,12 @@ impl HeadlessPreview {
         build: impl FnOnce(&mut gpui::Window, &mut gpui::App) -> gpui::Entity<V>,
     ) -> Result<Self, Error> {
     }
+    pub fn try_from_any_view(
+        width: u32,
+        height: u32,
+        build: fn(&mut gpui::Window, &mut gpui::App) -> gpui::AnyView,
+    ) -> Result<Self, Error> {
+    }
 }
 
 #[atomic_delegates]
