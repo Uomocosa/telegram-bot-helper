@@ -32,6 +32,14 @@ pub fn capturer_capture_state(
         .context
         .update_window(window, |_, window, cx| apply(window, cx))
         .map_err(|error| Error::Gpui(error.to_string()))?;
+    for _ in 0..capturer.config.lead_in_frames {
+        preview.advance_clock(Duration::from_millis(16));
+        preview.run_until_parked();
+        preview
+            .context
+            .update_window(window, |_, window, _| window.refresh())
+            .map_err(|error| Error::Gpui(error.to_string()))?;
+    }
     preview.run_until_parked();
     let image = preview.capture_screenshot()?;
     image.save(out).map_err(|source| Error::Image {
@@ -78,6 +86,7 @@ mod tests {
             width: 64,
             height: 48,
             warmup_frames: 0,
+            lead_in_frames: 3,
             ..preview::Config::default()
         };
         let capturer = GpuiCapturer::try_from_scene_and_config(&scene, &config).unwrap();
