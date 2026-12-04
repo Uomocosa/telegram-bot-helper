@@ -6,7 +6,7 @@ pub mod error;
 pub mod guard;
 pub mod media_group;
 #[path = "../mtds/mod.rs"]
-mod methods;
+mod mtds;
 pub mod telegram_bot;
 pub mod test_log;
 #[cfg(test)]

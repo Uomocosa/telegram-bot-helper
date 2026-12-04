@@ -12,4 +12,4 @@ pub use headless_preview::HeadlessPreview;
 pub use proof_scene::ProofScene;
 
 #[path = "../mtds/mod.rs"]
-mod methods;
+mod mtds;

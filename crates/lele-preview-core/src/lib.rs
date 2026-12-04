@@ -20,5 +20,5 @@ pub mod timeline;
 pub mod traits;
 
 #[path = "../mtds/mod.rs"]
-mod methods;
+mod mtds;
 // no test_usage necessary

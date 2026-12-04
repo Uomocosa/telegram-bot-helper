@@ -9,7 +9,7 @@ pub use error::Error;
 
 pub mod layout;
 #[path = "../mtds/mod.rs"]
-mod methods;
+mod mtds;
 pub mod preview;
 mod preview_app;
 pub mod report;
