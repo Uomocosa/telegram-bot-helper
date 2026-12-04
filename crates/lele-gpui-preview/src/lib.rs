@@ -11,5 +11,5 @@ pub use gpui_capturer::GpuiCapturer;
 pub use headless_preview::HeadlessPreview;
 pub use proof_scene::ProofScene;
 
-#[path = "../__methods__/mod.rs"]
+#[path = "../mtds/mod.rs"]
 mod methods;

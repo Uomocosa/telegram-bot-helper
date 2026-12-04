@@ -8,7 +8,7 @@ pub mod error;
 pub use error::Error;
 
 pub mod layout;
-#[path = "../__methods__/mod.rs"]
+#[path = "../mtds/mod.rs"]
 mod methods;
 pub mod preview;
 mod preview_app;
